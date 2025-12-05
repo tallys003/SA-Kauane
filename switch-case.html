@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switch Case em JS</title>
+    <link rel="stylesheet" href="../estilo.css">
+</head>
+
+<body>
+
+<header class="site-header small">
+    <h1>Switch Case</h1>
+    <a class="back-link" href="../index.html">← Voltar ao índice</a>
+</header>
+
+<main class="container">
+<article class="tema">
+
+    <section class="explicacao">
+        <h2>Explicação</h2>
+        <p>O <strong>switch case</strong> compara um valor com várias opções.</p>
+
+<pre><code>switch (dia) {
+    case 1:
+        console.log("Domingo");
+        break;
+    case 2:
+        console.log("Segunda");
+        break;
+    default:
+        console.log("Dia inválido");
+}
+</code></pre>
+    </section>
+
+    <section class="exemplo">
+        <h2>Exemplo</h2>
+
+<pre><code>let cor = "azul";
+
+switch (cor) {
+    case "vermelho":
+        console.log("Pare!");
+        break;
+
+    case "azul":
+        console.log("Siga!");
+        break;
+
+    default:
+        console.log("Cor desconhecida");
+}
+</code></pre>
+    </section>
+
+    <section class="exercicio">
+        <h2>Exercício Interativo</h2>
+
+        <p>Digite o número do dia da semana:</p>
+
+        <label for="diaInput">Dia (1 a 7):</label>
+        <input type="number" id="diaInput" min="1" max="7">
+
+        <button id="btnDia">Mostrar dia</button>
+
+        <p id="resultado" class="resultado"></p>
+    </section>
+
+</article>
+</main>
+
+<footer class="site-footer">
+    <p>Guia Interativo de Switch Case</p>
+</footer>
+
+<script>
+document.getElementById("btnDia").onclick = function () {
+
+    const dia = Number(document.getElementById("diaInput").value);
+    const res = document.getElementById("resultado");
+    let nomeDia = "";
+
+    res.style.color = "";
+
+    switch (dia) {
+        case 1: nomeDia = "Domingo"; break;
+        case 2: nomeDia = "Segunda"; break;
+        case 3: nomeDia = "Terça"; break;
+        case 4: nomeDia = "Quarta"; break;
+        case 5: nomeDia = "Quinta"; break;
+        case 6: nomeDia = "Sexta"; break;
+        case 7: nomeDia = "Sábado"; break;
+
+        default:
+            res.textContent = "Dia inválido!";
+            res.style.color = "red";
+            return;
+    }
+
+    res.textContent = `Dia selecionado: ${nomeDia}`;
+    res.style.color = "green";
+};
+</script>
+
+</body>
+</html>

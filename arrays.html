@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays em JS</title>
+    <link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+
+<header class="site-header small">
+    <h1>Arrays em JavaScript</h1>
+    <a class="back-link" href="../index.html">← Voltar ao índice</a>
+</header>
+
+<main class="container">
+    <article class="tema">
+
+        <section class="explicacao">
+            <h2>Explicação</h2>
+
+            <p>
+                Um <strong>Array</strong> é uma estrutura que armazena vários valores em uma única variável.
+                Os valores ficam em posições chamadas índices, começando no 0.
+            </p>
+
+            <p>Você pode guardar listas como:</p>
+
+            <ul>
+                <li>números</li>
+                <li>nomes</li>
+                <li>objetos</li>
+            </ul>
+
+            <p>Para criar um array usamos colchetes <code>[]</code>:</p>
+
+<pre><code>let frutas = ["Maçã", "Banana", "Uva"];</code></pre>
+
+        </section>
+
+        <section class="exemplo">
+            <h2>Exemplo de Código</h2>
+
+<pre><code>// Criando um array e acessando valores
+let frutas = ["Maçã", "Banana", "Uva"];
+
+console.log("Primeira fruta:", frutas[0]);
+console.log("Quantidade:", frutas.length);
+</code></pre>
+        </section>
+
+        <section class="exercicio">
+            <h2>Exercício Interativo</h2>
+
+            <p>Digite um item para adicionar ao array:</p>
+
+            <label for="itemInput">
+                Item:
+            </label>
+            <input type="text" id="itemInput">
+
+            <button id="addBtn">Adicionar</button>
+
+            <p><strong>Array atual:</strong></p>
+            <p id="arrayMostrar">[ ]</p>
+        </section>
+
+    </article>
+</main>
+
+<footer class="site-footer">
+    <p>Guia Interativo de Arrays</p>
+</footer>
+
+<script>
+    const lista = [];
+
+    document.getElementById("addBtn").addEventListener("click", () => {
+        const itemInput = document.getElementById("itemInput");
+        const item = itemInput.value.trim();
+
+        if (item === "") {
+            alert("Digite algo para adicionar!");
+            return;
+        }
+
+        lista.push(item);
+        document.getElementById("arrayMostrar").textContent = JSON.stringify(lista);
+        itemInput.value = "";
+        itemInput.focus();
+    });
+</script>
+
+</body>
+</html>

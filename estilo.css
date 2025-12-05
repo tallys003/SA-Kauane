@@ -1,0 +1,147 @@
+:root {
+    --fundo-geral: #0b0d11;
+    --bloco: #13161d;
+    --painel: #1c2029;
+    --texto: #f2f2f5;
+    --suave: #7c8599;
+    --neon: #7b3cff;
+    --neon2: #00e5ff;
+  }
+  
+  /* Reset refinado */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    background: var(--fundo-geral);
+    color: var(--texto);
+    line-height: 1.6;
+  }
+  
+  /* 🔥 Cabeçalho com efeito de brilho sutil */
+  .site-header {
+    background: linear-gradient(135deg, #151820, #0f1016);
+    padding: 1.6rem;
+    text-align: center;
+    color: var(--neon2);
+    border-bottom: 2px solid rgba(123, 60, 255, 0.3);
+    text-shadow: 0 0 6px var(--neon2);
+  }
+  
+  .site-header.min {
+    padding: 0.9rem;
+  }
+  
+  /* Conteúdo */
+  .container {
+    max-width: 960px;
+    margin: 2.2rem auto;
+    padding: 0 1.2rem;
+  }
+  
+  /* 🔮 Grade com efeito de vidro */
+  .grid-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  
+  .grid-links a {
+    padding: 1rem;
+    display: block;
+    text-decoration: none;
+    background: rgba(28, 32, 41, 0.75);
+    border: 1px solid rgba(123, 60, 255, 0.2);
+    color: var(--texto);
+    border-radius: 10px;
+    backdrop-filter: blur(6px);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  
+  .grid-links a:hover {
+    transform: translateY(-6px);
+    border-color: var(--neon);
+    box-shadow: 0 0 14px rgba(123, 60, 255, 0.45);
+  }
+  
+  /* Blocos */
+  .tema {
+    background: var(--painel);
+    padding: 1.3rem;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.15);
+  }
+  
+  /* Código com tema “Dark Glow” */
+  .exemplo pre {
+    background: #0a0c10;
+    padding: 1rem;
+    border-radius: 8px;
+    overflow: auto;
+    color: #dfe3ff;
+    border-left: 3px solid var(--neon);
+    box-shadow: inset 0 0 12px rgba(123, 60, 255, 0.2);
+  }
+  
+  /* Botões */
+  button {
+    cursor: pointer;
+    padding: 0.6rem 1.1rem;
+    background: var(--neon);
+    border: none;
+    color: #ffffff;
+    border-radius: 6px;
+    transition: background 0.3s, box-shadow 0.3s;
+    font-weight: 600;
+  }
+  
+  button:hover {
+    background: #9b6aff;
+    box-shadow: 0 0 12px rgba(155, 106, 255, 0.6);
+  }
+  
+  #btnCriarVar {
+    background: var(--neon2);
+  }
+  
+  #btnCriarVar:hover {
+    background: #33f1ff;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+  }
+  
+  /* Rodapé */
+  .site-footer {
+    padding: 1rem;
+    text-align: center;
+    color: var(--suave);
+    border-top: 1px solid rgba(123, 60, 255, 0.15);
+    margin-top: 2rem;
+  }
+  
+  .back-link {
+    margin-top: 0.5rem;
+    color: var(--neon2);
+    display: inline-block;
+    text-shadow: 0 0 4px var(--neon2);
+  }
+  
+  /* Saída */
+  .output {
+    margin-top: 0.7rem;
+    padding: 0.8rem;
+    background: #161a22;
+    border-radius: 8px;
+    border-left: 3px solid var(--neon2);
+    color: var(--texto);
+  }
+  
+  /* 📱 Responsivo */
+  @media (max-width: 600px) {
+    .grid-links {
+      grid-template-columns: 1fr;
+    }
+  }

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repetição While em JS</title>
+    <link rel="stylesheet" href="../estilo.css">
+</head>
+
+<body>
+
+<header class="site-header small">
+    <h1>Estrutura While</h1>
+    <a class="back-link" href="../index.html">← Voltar ao índice</a>
+</header>
+
+<main class="container">
+    <article class="tema">
+
+        <section class="explicacao">
+            <h2>Explicação</h2>
+            <p>O <strong>while</strong> repete um bloco enquanto a condição for verdadeira.</p>
+
+<pre><code>let contador = 1;
+
+while (contador <= 5) {
+    console.log("Número:", contador);
+    contador++;
+}</code></pre>
+        </section>
+
+        <section class="exemplo">
+            <h2>Exemplo</h2>
+
+<pre><code>let x = 0;
+
+while (x < 3) {
+    console.log("Repetindo...");
+    x++;
+}</code></pre>
+        </section>
+
+        <section class="exercicio">
+            <h2>Exercício Interativo</h2>
+            <p>Digite um número para contar até ele:</p>
+
+            <label>Número: <input type="number" id="numInput"></label>
+            <button id="btnContar">Contar</button>
+
+            <p id="resultado" class="resultado"></p>
+        </section>
+
+    </article>
+</main>
+
+<footer class="site-footer">
+    <p>Guia Interativo De Repetição(WHILE)</p>
+</footer>
+
+<script>
+document.getElementById("btnContar")
+        .addEventListener("click", function() {
+
+    const valor = Number(document.getElementById("numInput").value);
+    const res = document.getElementById("resultado");
+
+    res.className = "resultado";
+
+    if (isNaN(valor) || valor < 0) {
+        res.textContent = "Digite um número válido!";
+        res.classList.add("erro");
+        return;
+    }
+
+    let texto = "";
+    let contador = 0;
+
+    while (contador <= valor) {
+        texto += contador + " ";
+        contador++;
+    }
+
+    res.textContent = "Contagem: " + texto;
+    res.classList.add("ok");
+});
+</script>
+
+</body>
+</html>

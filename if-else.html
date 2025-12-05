@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If / Else em JS</title>
+    <link rel="stylesheet" href="../estilo.css">
+</head>
+
+<body>
+
+<header class="site-header small">
+    <h1>Estrutura If / Else</h1>
+    <a class="back-link" href="../index.html">← Voltar ao índice</a>
+</header>
+
+<main class="container">
+<article class="tema">
+
+    <section class="explicacao">
+        <h2>Explicação</h2>
+        <p>A estrutura <strong>if / else</strong> é usada para tomar decisões no programa.</p>
+
+        <p>Forma básica:</p>
+
+<pre><code>if (condicao) {
+    // código se for verdadeiro
+} else {
+    // código se for falso
+}</code></pre>
+    </section>
+
+    <section class="exemplo">
+        <h2>Exemplo de Código</h2>
+
+<pre><code>let idade = 18;
+
+if (idade >= 18) {
+    console.log("É maior de idade");
+} else {
+    console.log("É menor de idade");
+}</code></pre>
+    </section>
+
+    <section class="exercicio">
+        <h2>Exercício Interativo</h2>
+        <p>Digite sua idade para verificar se é maior de idade:</p>
+
+        <label>Idade:
+            <input type="number" id="idadeInput">
+        </label>
+
+        <button id="btnVerificar">Verificar</button>
+
+        <p id="resultado"></p>
+    </section>
+
+</article>
+</main>
+
+<footer class="site-footer">
+    <p>Guia Interativo De If / Else</p>
+</footer>
+
+<script>
+document.getElementById("btnVerificar").onclick = function () {
+
+    let idadeStr = document.getElementById("idadeInput").value;
+    let idade = Number(idadeStr);
+    let res = document.getElementById("resultado");
+
+    res.style.color = ""; // limpa cor anterior
+
+    if (!idadeStr) {
+        res.textContent = "Digite sua idade!";
+        res.style.color = "red";
+        return;
+    }
+
+    if (idade >= 18) {
+        res.textContent = "Você é maior de idade.";
+        res.style.color = "green";
+    } else {
+        res.textContent = "Você é menor de idade.";
+        res.style.color = "red";
+    }
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funções em JS</title>
+    <link rel="stylesheet" href="../estilo.css">
+</head>
+
+<body>
+
+<header class="site-header small">
+    <h1>Funções em JavaScript</h1>
+    <a class="back-link" href="../index.html">← Voltar ao índice</a>
+</header>
+
+<main class="container">
+    <article class="tema">
+
+        <section class="explicacao">
+            <h2>Explicação</h2>
+
+            <p>Funções são blocos de código que executam uma tarefa e podem ser chamadas quando necessário.</p>
+
+            <ul>
+                <li><strong>Função normal</strong></li>
+                <li><strong>Função anônima</strong></li>
+                <li><strong>Arrow Function</strong> (=>)</li>
+            </ul>
+
+<pre><code>function soma(a, b) {
+    return a + b;
+}
+
+let resultado = soma(3, 4);
+</code></pre>
+        </section>
+
+        <section class="exemplo">
+            <h2>Exemplo de Código</h2>
+
+<pre><code>const dobro = (n) => {
+    return n * 2;
+};
+
+console.log(dobro(5));  // 10
+</code></pre>
+        </section>
+
+        <section class="exercicio">
+            <h2>Exercício Interativo</h2>
+
+            <p>Digite dois números e veja o resultado da função soma:</p>
+
+            <label for="num1">Número 1:</label>
+            <input type="number" id="num1">
+
+            <label for="num2">Número 2:</label>
+            <input type="number" id="num2">
+
+            <button id="btnSomar">Somar</button>
+
+            <p id="resultadoSoma" class="resultado"></p>
+        </section>
+
+    </article>
+</main>
+
+<footer class="site-footer">
+    <p>Guia Interativo de Funções</p>
+</footer>
+
+<script>
+function soma(a, b) {
+    return a + b;
+}
+
+document.getElementById("btnSomar").addEventListener("click", function () {
+    const n1 = Number(document.getElementById("num1").value);
+    const n2 = Number(document.getElementById("num2").value);
+    const res = document.getElementById("resultadoSoma");
+
+    res.className = "resultado"; // limpa estilos anteriores
+
+    if (isNaN(n1) || isNaN(n2)) {
+        res.textContent = "Digite números válidos!";
+        res.className = "resultado erro";
+        return;
+    }
+
+    res.textContent = `Resultado: ${soma(n1, n2)}`;
+    res.className = "resultado ok";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repetição: FOR, em JS</title>
+    <link rel="stylesheet" href="../estilo.css">
+</head>
+
+<body>
+
+<header class="site-header small">
+    <h1>Repetição: FOR</h1>
+    <a class="back-link" href="../index.html">← Voltar ao índice</a>
+</header>
+
+<main class="container">
+    <article class="tema">
+
+        <section class="explicacao">
+            <h2>Explicação</h2>
+            <p>O <strong>for</strong> é usado quando sabemos quantas vezes queremos repetir algo.
+               A sintaxe básica é: <code>for (inicialização; condição; incremento) { ... }</code></p>
+
+            <p>Exemplo simples:</p>
+
+<pre><code>for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}</code></pre>
+        </section>
+
+        <section class="exemplo">
+            <h2>Exemplo de Código</h2>
+
+<pre><code>// Conta de 1 a 5 e mostra no console
+for (let i = 1; i <= 5; i++) {
+    console.log("Número:", i);
+}</code></pre>
+        </section>
+
+        <section class="exercicio">
+            <h2>Exercício Interativo</h2>
+            <p>Digite um número final para contar de 0 até esse número usando <strong>for</strong>:</p>
+
+            <label for="forMax">Contar até:</label>
+            <input type="number" id="forMax" min="0">
+
+            <button id="btnFor">Contar (FOR)</button>
+
+            <p id="resultadoFor" class="resultado"></p>
+        </section>
+
+    </article>
+</main>
+
+<footer class="site-footer">
+    <p>Guia Interativo De Repetição (FOR)</p>
+</footer>
+
+<script>
+function mostrarErroFor(msg) {
+    const r = document.getElementById("resultadoFor");
+    r.textContent = msg;
+    r.className = "resultado erro";
+}
+
+function exemploFor() {
+    const maxStr = document.getElementById("forMax").value;
+    const res = document.getElementById("resultadoFor");
+
+    res.className = "resultado";
+    res.textContent = "";
+
+    if (maxStr === "") {
+        alert("Preencha o campo!");
+        return;
+    }
+
+    const max = Number(maxStr);
+
+    if (isNaN(max)) {
+        mostrarErroFor("Por favor, insira um número válido.");
+        return;
+    }
+
+    if (max < 0) {
+        mostrarErroFor("Número não pode ser negativo!");
+        return;
+    }
+
+    if (max > 10000) {
+        mostrarErroFor("Número muito grande! Use um valor menor que 10000.");
+        return;
+    }
+
+    let texto = "";
+    for (let i = 0; i <= max; i++) {
+        texto += i;
+        if (i < max) texto += ", ";
+    }
+
+    res.textContent = `Contagem: ${texto}`;
+    res.className = "resultado ok";
+}
+
+document.getElementById("btnFor").addEventListener("click", exemploFor);
+</script>
+
+</body>
+</html>

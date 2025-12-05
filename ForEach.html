@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>forEach em JS</title>
+    <link rel="stylesheet" href="../estilo.css">
+</head>
+
+<body>
+
+<header class="site-header small">
+    <h1>forEach em JavaScript</h1>
+    <a class="back-link" href="../index.html">← Voltar ao índice</a>
+</header>
+
+<main class="container">
+    <article class="tema">
+
+        <section class="explicacao">
+            <h2>Explicação</h2>
+            <p><strong>forEach</strong> é um método usado para percorrer todos os elementos de um array.</p>
+            <p>Ele executa uma função para cada item, sem precisar criar um loop manual.</p>
+
+<pre><code>let frutas = ["maçã", "banana", "uva"];
+
+frutas.forEach(function(item) {
+    console.log(item);
+});</code></pre>
+        </section>
+
+        <section class="exemplo">
+            <h2>Exemplo de Código</h2>
+
+<pre><code>let numeros = [10, 20, 30];
+
+numeros.forEach((n) => {
+    console.log("Número:", n);
+});</code></pre>
+        </section>
+
+        <section class="exercicio">
+            <h2>Exercício Interativo</h2>
+            <p>Digite itens separados por vírgula e veja o forEach funcionando:</p>
+
+            <label>Itens:</label>
+            <input type="text" id="listaItens" placeholder="Ex: carro, moto, avião">
+
+            <button id="btnForEach">Executar forEach</button>
+
+            <p id="resultadoForEach" class="resultado"></p>
+        </section>
+
+    </article>
+</main>
+
+<footer class="site-footer">
+    <p>Guia Interativo De forEach</p>
+</footer>
+
+<script>
+document.getElementById("btnForEach").addEventListener("click", function() {
+    const campo = document.getElementById("listaItens");
+    const resultado = document.getElementById("resultadoForEach");
+
+    const texto = campo.value.trim();
+
+    if (texto === "") {
+        resultado.textContent = "Digite algum item!";
+        resultado.className = "resultado erro";
+        return;
+    }
+
+    const lista = texto.split(",").map(item => item.trim());
+
+    let msg = "Itens recebidos:\n";
+    lista.forEach(item => msg += "• " + item + "\n");
+
+    resultado.textContent = msg;
+    resultado.className = "resultado ok";
+});
+</script>
+
+</body>
+</html>

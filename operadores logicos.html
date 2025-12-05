@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operadores Lógicos</title>
+    <link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+
+<header class="site-header small">
+    <h1>Operadores Lógicos</h1>
+    <a class="back-link" href="../index.html">← Voltar ao índice</a>
+</header>
+
+<main class="container">
+<article class="tema">
+
+    <section class="explicacao">
+        <h2>Explicação</h2>
+        <p>Operadores lógicos servem para criar condições mais avançadas.</p>
+
+        <ul>
+            <li><strong>&&</strong> (AND) — só é true se tudo for true</li>
+            <li><strong>||</strong> (OR) — é true se pelo menos um for true</li>
+            <li><strong>!</strong> (NOT) — inverte o valor</li>
+        </ul>
+
+<pre><code>let idade = 18;
+let temCNH = true;
+
+console.log(idade >= 18 && temCNH); // AND
+console.log(idade >= 18 || temCNH); // OR
+console.log(!temCNH);               // NOT</code></pre>
+    </section>
+
+    <section class="exemplo">
+        <h2>Exemplo de Código</h2>
+
+<pre><code>let sol = true;
+let calor = true;
+
+console.log(sol && calor); // true
+console.log(sol || calor); // true
+console.log(!sol);         // false</code></pre>
+
+    </section>
+
+    <!-- Exercício -->
+    <section class="exercicio">
+        <h2>Exercício Interativo</h2>
+        <p>Verifique se uma pessoa pode entrar em um evento:</p>
+
+        <label>Idade: 
+            <input type="number" id="idadeL">
+        </label><br>
+
+        <label>Tem ingresso?
+            <select id="ingressoL">
+                <option value="true">Sim</option>
+                <option value="false">Não</option>
+            </select>
+        </label><br>
+
+        <button onclick="validarLogico()">Verificar</button>
+
+        <p id="resultadoL"></p>
+    </section>
+
+</article>
+</main>
+
+<footer class="site-footer">
+    <p>Guia Interativo De Operadores Lógicos</p>
+</footer>
+
+<script>
+function validarLogico() {
+    let idade = Number(document.getElementById("idadeL").value);
+    let ingresso = document.getElementById("ingressoL").value === "true";
+    let res = document.getElementById("resultadoL");
+
+    if (idade >= 18 && ingresso) {
+        res.textContent = "Pode entrar no evento!";
+        res.style.color = "green";
+    } else {
+        res.textContent = "Não pode entrar.";
+        res.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
